@@ -2,7 +2,7 @@ const express = require("express");
 const passport = require("passport");
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
-var bcrypt = require("bcrypt");
+var bcrypt = require("bcryptjs");
 
 const router = express.Router();
 
@@ -15,7 +15,7 @@ router.post("/login", async(req, res, next) => {
                 if (!doc) {} else {
                     bcrypt.compare(password, doc.password, function(error, response) {
                         console.log(response);
-                        const token = jwt.sign({ doc }, "top_secret");
+                        const token = jwt.sign({ doc }, process.env.JWT_SECRET || "top_secret");
                         res.status(200).json({ token });
                     });
                 }
